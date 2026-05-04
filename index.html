@@ -1,0 +1,1573 @@
+﻿<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#10131a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lock Note" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>전화번호 예언 잠금화면 시뮬레이터</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSI4MCIgeDI9IjQzMiIgeTE9IjQwIiB5Mj0iNDcyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyMjM2NWYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiMxMjE3MjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjUzZjM5Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJub3RlIiB4MT0iMTUwIiB4Mj0iMzcyIiB5MT0iMTQyIiB5Mj0iMzgwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmY3YzgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjBjOTU1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSIxNTIiIHk9IjEzNiIgd2lkdGg9IjIwOCIgaGVpZ2h0PSIyNTAiIHJ4PSIzNCIgZmlsbD0idXJsKCNub3RlKSIvPgogIDxwYXRoIGQ9Ik0xOTYgMjAyaDEyME0xOTYgMjUyaDEyME0xOTYgMzAyaDcyIiBzdHJva2U9IiM3YzY0MjAiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMDMgMTM2di0zMGE1MyA1MyAwIDAgMSAxMDYgMHYzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTllZWY4IiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMjYiIGN5PSIzNDIiIHI9IjM4IiBmaWxsPSIjMTAxMzFhIi8+CiAgPHBhdGggZD0iTTMxMyAzNDJsMTIgMTIgMjctMzEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0ZDM1ZSIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSI4MCIgeDI9IjQzMiIgeTE9IjQwIiB5Mj0iNDcyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyMjM2NWYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiMxMjE3MjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjUzZjM5Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJub3RlIiB4MT0iMTUwIiB4Mj0iMzcyIiB5MT0iMTQyIiB5Mj0iMzgwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmY3YzgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjBjOTU1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSIxNTIiIHk9IjEzNiIgd2lkdGg9IjIwOCIgaGVpZ2h0PSIyNTAiIHJ4PSIzNCIgZmlsbD0idXJsKCNub3RlKSIvPgogIDxwYXRoIGQ9Ik0xOTYgMjAyaDEyME0xOTYgMjUyaDEyME0xOTYgMzAyaDcyIiBzdHJva2U9IiM3YzY0MjAiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMDMgMTM2di0zMGE1MyA1MyAwIDAgMSAxMDYgMHYzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTllZWY4IiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMjYiIGN5PSIzNDIiIHI9IjM4IiBmaWxsPSIjMTAxMzFhIi8+CiAgPHBhdGggZD0iTTMxMyAzNDJsMTIgMTIgMjctMzEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0ZDM1ZSIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" />
+    <style>
+:root {
+  --vh: 1vh;
+  --phone-w: min(100vw, 430px);
+  --phone-h: calc(var(--vh) * 100);
+  --text: #f7f9ff;
+  --dark: #111318;
+  --muted: rgba(255, 255, 255, 0.68);
+  --wallpaper-blur: 0px;
+  --wallpaper-dim: 0.22;
+  --wallpaper-zoom: 1;
+  --wallpaper-image:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.34), transparent 20%),
+    linear-gradient(145deg, #22365f 0%, #151923 44%, #255044 100%);
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #05070b;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: 100vw;
+  height: var(--phone-h);
+  min-height: 620px;
+  display: grid;
+  place-items: center;
+  background: #05070b;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.phone-screen {
+  position: relative;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  min-height: 620px;
+  max-height: 100vh;
+  overflow: hidden;
+  color: var(--text);
+  background-image: var(--wallpaper-image);
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+}
+
+.lock-screen::before,
+.home-screen::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--wallpaper-blur) * -2 - 8px);
+  z-index: -2;
+  background-image: var(--wallpaper-image);
+  background-size: cover;
+  background-position: center;
+  transform: scale(var(--wallpaper-zoom));
+  filter: blur(var(--wallpaper-blur));
+}
+
+.scrim,
+.home-wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.scrim {
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / calc(var(--wallpaper-dim) * 0.55)), rgb(0 0 0 / var(--wallpaper-dim)) 52%, rgb(0 0 0 / calc(var(--wallpaper-dim) + 0.22))),
+    radial-gradient(circle at 50% 82%, rgba(255, 255, 255, 0.12), transparent 40%);
+}
+
+.home-wash {
+  background: linear-gradient(to bottom, rgb(0 0 0 / calc(var(--wallpaper-dim) * 0.35)), rgb(0 0 0 / calc(var(--wallpaper-dim) + 0.08)));
+  backdrop-filter: saturate(1.1);
+}
+
+.status-bar {
+  height: calc(34px + env(safe-area-inset-top));
+  padding: calc(9px + env(safe-area-inset-top)) 24px 0;
+  display: grid;
+  grid-template-columns: 1fr 96px 1fr;
+  align-items: start;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  position: relative;
+  z-index: 5;
+}
+
+.status-bar.dark {
+  color: #111318;
+}
+
+.status-cutout {
+  justify-self: center;
+  width: 86px;
+  height: 25px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.72);
+  opacity: 0.9;
+}
+
+[data-platform="android"] .status-cutout {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 50%;
+}
+
+.status-icons {
+  justify-self: end;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.status-icons span:nth-child(1) {
+  width: 17px;
+  height: 11px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+}
+
+.status-icons span:nth-child(2) {
+  width: 14px;
+  height: 11px;
+  border-left: 3px solid currentColor;
+  border-top: 3px solid currentColor;
+  transform: skew(-18deg);
+}
+
+.status-icons span:nth-child(3) {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.lock-time {
+  text-align: center;
+  margin-top: clamp(24px, 7vh, 66px);
+  color: white;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.34);
+}
+
+.time {
+  font-size: clamp(64px, 20vw, 92px);
+  line-height: 0.95;
+  font-weight: 250;
+  letter-spacing: 0;
+}
+
+.date {
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.lock-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(34px + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 0 28px;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s ease;
+}
+
+.is-unlocking .lock-panel,
+.is-unlocking .lock-time {
+  transform: translateY(-34px);
+  opacity: 0;
+}
+
+.lock-icon {
+  width: 38px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.86);
+  border-radius: 10px;
+  position: relative;
+  transition: transform 0.35s ease;
+}
+
+.lock-icon span {
+  position: absolute;
+  left: 7px;
+  top: -23px;
+  width: 20px;
+  height: 25px;
+  border: 3px solid rgba(255, 255, 255, 0.86);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  transform-origin: 4px 22px;
+  transition: transform 0.36s ease;
+}
+
+.lock-icon.open span {
+  transform: rotate(-32deg) translateY(2px);
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  min-height: 14px;
+}
+
+.pin-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.pin-dots span.filled {
+  background: #fff;
+  transform: scale(1.08);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 76px);
+  gap: 13px 22px;
+  justify-content: center;
+}
+
+.number-key,
+.utility-key {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.number-key:active,
+.utility-key:active,
+.app-icon-button:active,
+.dock-icon:active,
+.note-row:active {
+  transform: scale(0.94);
+}
+
+.number-key strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.number-key small {
+  display: block;
+  min-height: 12px;
+  margin-top: -9px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.utility-key {
+  background: transparent;
+}
+
+.utility-key.invisible {
+  pointer-events: none;
+}
+
+.backspace-icon {
+  width: 29px;
+  height: 20px;
+  border-radius: 5px;
+  border: 2px solid currentColor;
+  border-left: 0;
+  position: relative;
+}
+
+.backspace-icon::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.backspace-icon::after {
+  content: "×";
+  position: absolute;
+  inset: -4px 0 0 7px;
+  font-size: 22px;
+  line-height: 20px;
+}
+
+[data-platform="android"] .number-key {
+  background: rgba(18, 20, 28, 0.34);
+  border-radius: 22px;
+  box-shadow: none;
+}
+
+[data-platform="android"] .utility-key {
+  border-radius: 22px;
+}
+
+[data-platform="android"] .lock-icon {
+  border-radius: 8px;
+}
+
+.home-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  width: 134px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  transform: translateX(-50%);
+  z-index: 6;
+}
+
+.home-indicator.dark {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.app-grid {
+  padding: 54px 26px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 16px;
+}
+
+.app-icon-button,
+.dock-icon {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  color: white;
+  background: transparent;
+  min-width: 0;
+  transition: transform 0.16s ease;
+}
+
+.app-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 800;
+  font-size: 24px;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.22);
+}
+
+.icon-android .app-icon {
+  border-radius: 20px;
+}
+
+.icon-circle .app-icon {
+  border-radius: 50%;
+}
+
+.app-label {
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.note { background: linear-gradient(#fff4a6 0 24%, #fffdf0 24%); color: #1c1c1c; }
+.phone { background: linear-gradient(145deg, #41d77d, #0a9c54); }
+.message { background: linear-gradient(145deg, #5fe47c, #15b65a); }
+.gear { background: linear-gradient(145deg, #9aa2ad, #4d5661); }
+.photo { background: linear-gradient(145deg, #f46f8d, #6d7df0); }
+.clock { background: linear-gradient(145deg, #f8f9fb, #2d3440); color: #101318; }
+.browser { background: linear-gradient(145deg, #5bb7ff, #2866e0); }
+.calendar { background: linear-gradient(#f3f5f8 0 24%, #ffffff 24%); color: #e33c45; font-size: 19px; }
+
+.dock {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  height: 88px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(24px) saturate(1.4);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 0 16px;
+}
+
+.notes-screen {
+  background: #f7f5ef;
+  color: #15161a;
+}
+
+[data-platform="android"] .notes-screen {
+  background: #fbfaf6;
+}
+
+.note-style-android .notes-header p {
+  color: #3c6f66;
+}
+
+.note-style-android .note-row {
+  border-radius: 18px;
+  box-shadow: none;
+  border: 1px solid #e5e2da;
+}
+
+.note-style-keep {
+  background: #fff8dd;
+}
+
+.note-style-keep .notes-header p {
+  color: #9a6b05;
+}
+
+.note-style-keep .note-row {
+  background: #fff3b5;
+  border: 1px solid #e9cf63;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.note-style-samsung {
+  background: #f7f7fb;
+}
+
+.note-style-samsung .notes-header p {
+  color: #5b5e70;
+}
+
+.note-style-samsung .note-row {
+  border-radius: 16px;
+  border-left: 5px solid #6b7cff;
+  box-shadow: 0 8px 24px rgba(30, 33, 52, 0.08);
+}
+
+.notes-header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 12px;
+}
+
+.notes-header h1 {
+  margin: 0;
+  font-size: 31px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.notes-header p {
+  margin: 4px 0 0;
+  color: #8c7a34;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: rgba(0, 0, 0, 0.05);
+  font-size: 25px;
+}
+
+.chevron {
+  width: 13px;
+  height: 13px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-left: 4px;
+}
+
+.mini-lock {
+  width: 16px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  position: relative;
+}
+
+.mini-lock::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: -10px;
+  width: 8px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.note-list {
+  padding: 0 16px;
+}
+
+.note-row {
+  width: 100%;
+  min-height: 88px;
+  padding: 14px 15px;
+  color: #15161a;
+  background: #fff;
+  border-radius: 8px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  margin-bottom: 9px;
+}
+
+.note-row.muted {
+  opacity: 0.74;
+}
+
+.note-row-title {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.note-row-date {
+  color: #8d8d93;
+  font-size: 13px;
+  align-self: center;
+}
+
+.note-row-preview {
+  grid-column: 1 / -1;
+  color: #77777d;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-detail {
+  margin: 8px 18px;
+  padding: 20px 0;
+  color: #17181d;
+}
+
+.note-detail time {
+  color: #86868d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.note-detail h2 {
+  margin: 14px 0 16px;
+  font-size: 26px;
+  letter-spacing: 0;
+}
+
+.note-detail p {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.58;
+  white-space: normal;
+}
+
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: end center;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.settings-panel {
+  width: min(100vw, 430px);
+  max-height: min(92vh, 820px);
+  overflow: auto;
+  padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+  color: #111318;
+  background: #f8f8f5;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.settings-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.settings-panel h2,
+.settings-panel p {
+  margin: 0;
+}
+
+.settings-panel p {
+  color: #74757c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.settings-panel label,
+.settings-panel fieldset {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: #313238;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.settings-panel fieldset {
+  border: 0;
+  padding: 0;
+}
+
+.settings-panel legend {
+  padding: 0 0 8px;
+}
+
+.settings-panel input,
+.settings-panel select,
+.settings-panel textarea {
+  width: 100%;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  padding: 11px 12px;
+  color: #121318;
+  background: #fff;
+  outline: none;
+}
+
+.settings-panel textarea {
+  resize: vertical;
+}
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.chip {
+  min-height: 42px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #deded8;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip:has(input:checked) {
+  color: #fff;
+  background: #1c64d8;
+  border-color: #1c64d8;
+}
+
+.inline-input {
+  grid-template-columns: 1fr 140px;
+  align-items: center;
+}
+
+.two-column,
+.app-name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.range-grid {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.range-grid label {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: 0;
+}
+
+.range-grid input {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.range-grid output {
+  color: #74757c;
+  font-weight: 800;
+}
+
+.app-name-grid label {
+  margin: 0;
+}
+
+.switches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.switch {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch span {
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: #c9c9c9;
+  position: relative;
+  transition: background 0.16s ease;
+}
+
+.switch span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.16s ease;
+}
+
+.switch input:checked + span {
+  background: #1c64d8;
+}
+
+.switch input:checked + span::after {
+  transform: translateX(18px);
+}
+
+.secondary-button,
+.danger-button {
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 14px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.secondary-button {
+  color: #1c64d8;
+  background: #e9eef8;
+}
+
+.danger-button {
+  color: #fff;
+  background: #d13f3f;
+}
+
+.shake {
+  animation: shake 0.28s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
+
+@media (max-height: 700px) {
+  .app-shell,
+  .phone-screen {
+    min-height: 560px;
+  }
+
+  .lock-time {
+    margin-top: 16px;
+  }
+
+  .time {
+    font-size: 58px;
+  }
+
+  .keypad {
+    grid-template-columns: repeat(3, 68px);
+    gap: 10px 18px;
+  }
+
+  .number-key,
+  .utility-key {
+    width: 68px;
+    height: 68px;
+  }
+
+  .lock-panel {
+    gap: 13px;
+  }
+}
+
+@media (min-width: 700px) {
+  body {
+    display: grid;
+    place-items: center;
+  }
+
+  .phone-screen {
+    max-height: 920px;
+    border-radius: 34px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <noscript>이 시뮬레이터는 JavaScript가 필요합니다.</noscript>
+    <main id="app" class="app-shell">
+      <section style="color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px;line-height:1.6">
+        <strong>앱을 불러오는 중입니다.</strong><br />화면이 멈추면 새로고침하세요.
+      </section>
+    </main>
+    <script>
+const STORAGE_KEY = "phone-prophecy-lockscreen-state";
+
+const DEFAULT_SETTINGS = {
+  mode: "auto",
+  lengths: [8, 11],
+  customLength: "",
+  template: "어제 적어둔 예언\n당신이 입력할 숫자는 {number}",
+  dateMode: "yesterday",
+  customDate: "",
+  wallpaper: "",
+  wallpaperBlur: "0",
+  wallpaperDim: "22",
+  wallpaperZoom: "100",
+  afterUnlock: "home",
+  notesStyle: "auto",
+  noteTitle: "어제 적어둔 예언",
+  noteFolder: "iCloud",
+  decoyTitle: "준비물",
+  decoyPreview: "카드, 펜, 조명 확인",
+  iconShape: "ios",
+  appNames: {
+    notes: "메모",
+    phone: "전화",
+    message: "메시지",
+    settings: "설정",
+    photos: "사진",
+    clock: "시계",
+    browser: "브라우저",
+    calendar: "캘린더"
+  },
+  sound: true,
+  vibration: true,
+  formatHyphen: true,
+  shakeOnDelete: false
+};
+
+const state = {
+  screen: "lock",
+  unlockStage: false,
+  input: "",
+  lastNumber: "",
+  settingsOpen: false,
+  noteDetail: false,
+  now: new Date(),
+  settings: { ...DEFAULT_SETTINGS }
+};
+
+const app = document.querySelector("#app");
+
+init();
+
+function init() {
+  loadState();
+  detectViewport();
+  window.addEventListener("resize", detectViewport);
+  setInterval(() => {
+    state.now = new Date();
+    if (state.screen === "lock") render();
+  }, 15000);
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  render();
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    state.settings = { ...DEFAULT_SETTINGS, ...(saved.settings || {}) };
+    state.settings.appNames = { ...DEFAULT_SETTINGS.appNames, ...(saved.settings?.appNames || {}) };
+    state.lastNumber = onlyDigits(saved.lastNumber || "");
+  } catch {
+    state.settings = { ...DEFAULT_SETTINGS };
+  }
+}
+
+function saveState() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({ settings: state.settings, lastNumber: state.lastNumber })
+  );
+}
+
+function detectViewport() {
+  const ua = navigator.userAgent || "";
+  const isApple = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  document.documentElement.dataset.platform =
+    state.settings.mode === "auto" ? (isApple ? "ios" : isAndroid ? "android" : "ios") : state.settings.mode;
+  document.documentElement.style.setProperty("--vh", `${window.innerHeight * 0.01}px`);
+}
+
+function render() {
+  detectViewport();
+  app.className = `app-shell screen-${state.screen}${state.unlockStage ? " is-unlocking" : ""}`;
+  const main = {
+    lock: renderLock,
+    home: renderHome,
+    notes: renderNotes
+  }[state.screen]();
+
+  app.innerHTML = `${main}${state.settingsOpen ? renderSettings() : ""}`;
+  bindCommon();
+}
+
+function bindCommon() {
+  document.querySelectorAll("[data-digit]").forEach((button) => {
+    button.addEventListener("click", () => pressDigit(button.dataset.digit));
+  });
+
+  document.querySelectorAll("[data-action]").forEach((element) => {
+    element.addEventListener("click", () => handleAction(element.dataset.action));
+  });
+
+  bindSettings();
+  bindHiddenGestures();
+}
+
+function bindHiddenGestures() {
+  const clock = document.querySelector("[data-secret-clock]");
+  if (clock) {
+    let taps = 0;
+    let timer;
+    clock.addEventListener("click", () => {
+      taps += 1;
+      clearTimeout(timer);
+      timer = setTimeout(() => (taps = 0), 900);
+      if (taps >= 3) {
+        taps = 0;
+        openSettings();
+      }
+    });
+  }
+
+  const title = document.querySelector("[data-secret-title]");
+  if (title) {
+    let hold;
+    title.addEventListener("pointerdown", () => {
+      hold = setTimeout(openSettings, 3000);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((type) =>
+      title.addEventListener(type, () => clearTimeout(hold))
+    );
+  }
+}
+
+function bindSettings() {
+  const form = document.querySelector("#settingsForm");
+  if (!form) return;
+
+  form.addEventListener("input", (event) => {
+    const target = event.target;
+    if (!target.name) return;
+
+    if (target.name === "lengths") {
+      const checked = [...form.querySelectorAll("input[name='lengths']:checked")].map((item) => Number(item.value));
+      state.settings.lengths = checked.length ? checked : [8, 11];
+    } else if (target.name.startsWith("appNames.")) {
+      const key = target.name.split(".")[1];
+      state.settings.appNames[key] = target.value;
+    } else if (target.type === "checkbox") {
+      state.settings[target.name] = target.checked;
+    } else if (target.type === "file") {
+      const file = target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.settings.wallpaper = reader.result;
+        saveState();
+        render();
+      };
+      reader.readAsDataURL(file);
+      return;
+    } else {
+      state.settings[target.name] = target.value;
+    }
+
+    saveState();
+    render();
+  });
+}
+
+function handleAction(action) {
+  const actions = {
+    backspace: () => {
+      state.input = state.input.slice(0, -1);
+      render();
+    },
+    lock: () => {
+      state.screen = "lock";
+      state.input = "";
+      state.noteDetail = false;
+      render();
+    },
+    home: () => {
+      state.screen = "home";
+      state.noteDetail = false;
+      render();
+    },
+    notes: () => {
+      state.screen = "notes";
+      state.noteDetail = false;
+      render();
+    },
+    noteDetail: () => {
+      state.noteDetail = true;
+      render();
+    },
+    closeSettings: () => {
+      state.settingsOpen = false;
+      render();
+    },
+    resetInput: () => {
+      state.input = "";
+      state.lastNumber = "";
+      saveState();
+      render();
+    },
+    clearWallpaper: () => {
+      state.settings.wallpaper = "";
+      saveState();
+      render();
+    }
+  };
+  actions[action]?.();
+}
+
+function pressDigit(digit) {
+  if (state.unlockStage) return;
+  const nextInput = onlyDigits(`${state.input}${digit}`);
+  const maxLength = Math.max(...allowedLengths()) || 16;
+  if (nextInput.length > maxLength) {
+    if (state.settings.shakeOnDelete) pulse(".pin-dots");
+    return;
+  }
+  state.input = nextInput;
+  render();
+
+  if (allowedLengths().includes(state.input.length)) {
+    window.setTimeout(unlock, 320);
+  }
+}
+
+function unlock() {
+  if (state.unlockStage) return;
+  state.unlockStage = true;
+  state.lastNumber = state.input;
+  saveState();
+  playUnlockSound();
+  if (state.settings.vibration && navigator.vibrate) navigator.vibrate([22, 28, 35]);
+  render();
+
+  window.setTimeout(() => {
+    const destination = state.settings.afterUnlock;
+    state.unlockStage = false;
+    state.input = "";
+    state.screen = destination === "notes" ? "notes" : "home";
+    state.noteDetail = destination === "notes";
+    render();
+
+    if (destination === "homeThenNotes") {
+      window.setTimeout(() => {
+        state.screen = "notes";
+        state.noteDetail = true;
+        render();
+      }, 850);
+    }
+  }, 880);
+}
+
+function openSettings() {
+  state.settingsOpen = true;
+  render();
+}
+
+function renderLock() {
+  const platform = document.documentElement.dataset.platform;
+  const wallpaper = wallpaperStyle();
+  return `
+    <section class="phone-screen lock-screen ${platform}" style="${wallpaper}">
+      <div class="scrim"></div>
+      ${renderStatusBar()}
+      <section class="lock-time" data-secret-clock>
+        <div class="time">${formatTime(state.now)}</div>
+        <div class="date">${formatFullDate(state.now)}</div>
+      </section>
+      <section class="lock-panel">
+        <div class="lock-icon ${state.unlockStage ? "open" : ""}" aria-hidden="true">
+          <span></span>
+        </div>
+        <div class="pin-dots" aria-label="입력된 숫자 ${state.input.length}자리">
+          ${renderDots(state.input.length)}
+        </div>
+        <div class="keypad" role="group" aria-label="숫자 키패드">
+          ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(renderKey).join("")}
+          <button class="utility-key invisible" aria-hidden="true" tabindex="-1"></button>
+          ${renderKey(0)}
+          <button class="utility-key" data-action="backspace" aria-label="삭제">
+            <span class="backspace-icon"></span>
+          </button>
+        </div>
+      </section>
+      <div class="home-indicator"></div>
+    </section>
+  `;
+}
+
+function renderHome() {
+  const names = state.settings.appNames;
+  const apps = [
+    ["notes", names.notes, "note"],
+    ["noop", names.phone, "phone"],
+    ["noop", names.message, "message"],
+    ["noop", names.settings, "gear"],
+    ["noop", names.photos, "photo"],
+    ["noop", names.clock, "clock"],
+    ["noop", names.browser, "browser"],
+    ["noop", names.calendar, "calendar"]
+  ];
+
+  return `
+    <section class="phone-screen home-screen icon-${state.settings.iconShape}" style="${wallpaperStyle()}">
+      <div class="home-wash"></div>
+      ${renderStatusBar()}
+      <div class="app-grid">
+        ${apps
+          .map(
+            ([action, label, icon]) => `
+              <button class="app-icon-button" data-action="${action}" aria-label="${label}">
+                <span class="app-icon ${icon}">${iconGlyph(icon)}</span>
+                <span class="app-label">${label}</span>
+              </button>`
+          )
+          .join("")}
+      </div>
+      <div class="dock">
+        ${["phone", "message", "browser", "note"].map((icon) => `
+          <button class="dock-icon ${icon === "note" ? "dock-note" : ""}" data-action="${icon === "note" ? "notes" : "noop"}">
+            <span class="app-icon ${icon}">${iconGlyph(icon)}</span>
+          </button>`).join("")}
+      </div>
+      <div class="home-indicator"></div>
+    </section>
+  `;
+}
+
+function renderNotes() {
+  const number = displayNumber();
+  const noteText = escapeHtml(state.settings.template || DEFAULT_SETTINGS.template).replaceAll("{number}", number || "010-0000-0000");
+  const date = noteDate();
+  const preview = noteText.split("\n").filter(Boolean).slice(0, 2).join(" ");
+  const platform = document.documentElement.dataset.platform;
+  const noteStyle = state.settings.notesStyle === "auto" ? platform : state.settings.notesStyle;
+  const title = escapeHtml(state.settings.noteTitle || DEFAULT_SETTINGS.noteTitle);
+  const folder = escapeHtml(state.settings.noteFolder || (platform === "ios" ? "iCloud" : "내 메모"));
+
+  return `
+    <section class="phone-screen notes-screen ${platform} note-style-${noteStyle}">
+      ${renderStatusBar(true)}
+      <header class="notes-header">
+        <button class="icon-button" data-action="home" aria-label="홈으로"><span class="chevron"></span></button>
+        <div>
+          <h1 data-secret-title>메모</h1>
+          <p>${folder}</p>
+        </div>
+        <button class="icon-button" data-action="lock" aria-label="잠금"><span class="mini-lock"></span></button>
+      </header>
+      ${
+        state.noteDetail
+          ? `<article class="note-detail">
+              <time>${date}</time>
+              <h2>${title}</h2>
+              <p>${noteText.replaceAll("\n", "<br>")}</p>
+            </article>`
+          : `<section class="note-list">
+              <button class="note-row" data-action="noteDetail">
+                <span class="note-row-title">${title}</span>
+                <span class="note-row-date">${date}</span>
+                <span class="note-row-preview">${preview}</span>
+              </button>
+              <button class="note-row muted">
+                <span class="note-row-title">${escapeHtml(state.settings.decoyTitle || DEFAULT_SETTINGS.decoyTitle)}</span>
+                <span class="note-row-date">${formatShortDate(addDays(new Date(), -3))}</span>
+                <span class="note-row-preview">${escapeHtml(state.settings.decoyPreview || DEFAULT_SETTINGS.decoyPreview)}</span>
+              </button>
+            </section>`
+      }
+      <div class="home-indicator dark"></div>
+    </section>
+  `;
+}
+
+function renderSettings() {
+  const s = state.settings;
+  const lengthOptions = [4, 6, 8, 10, 11];
+  return `
+    <aside class="settings-backdrop">
+      <form id="settingsForm" class="settings-panel">
+        <header>
+          <div>
+            <p>숨겨진 설정</p>
+            <h2>연출 옵션</h2>
+          </div>
+          <button type="button" class="icon-button" data-action="closeSettings" aria-label="닫기">×</button>
+        </header>
+
+        <label>모드 선택
+          <select name="mode">
+            ${option("auto", "자동 감지", s.mode)}
+            ${option("ios", "iOS 스타일 강제", s.mode)}
+            ${option("android", "Android 스타일 강제", s.mode)}
+          </select>
+        </label>
+
+        <label>메모장 스타일
+          <select name="notesStyle">
+            ${option("auto", "기기 스타일에 맞춤", s.notesStyle)}
+            ${option("ios", "부드러운 기본 메모", s.notesStyle)}
+            ${option("android", "Material 메모", s.notesStyle)}
+            ${option("keep", "컬러 카드 메모", s.notesStyle)}
+            ${option("samsung", "정돈된 노트", s.notesStyle)}
+          </select>
+        </label>
+
+        <fieldset>
+          <legend>PIN 해제 조건</legend>
+          <div class="chip-grid">
+            ${lengthOptions
+              .map((n) => `<label class="chip"><input type="checkbox" name="lengths" value="${n}" ${s.lengths.includes(n) ? "checked" : ""}>${n}자리</label>`)
+              .join("")}
+          </div>
+          <label class="inline-input">사용자 지정
+            <input name="customLength" inputmode="numeric" maxlength="2" value="${escapeAttr(s.customLength)}" placeholder="예: 7" />
+          </label>
+        </fieldset>
+
+        <label>메모 문구 템플릿
+          <textarea name="template" rows="4">${escapeHtml(s.template)}</textarea>
+        </label>
+        <label>메모 제목
+          <input name="noteTitle" value="${escapeAttr(s.noteTitle)}" />
+        </label>
+        <label>메모 폴더/계정 이름
+          <input name="noteFolder" value="${escapeAttr(s.noteFolder)}" placeholder="예: iCloud, 내 메모, Samsung Notes" />
+        </label>
+        <div class="two-column">
+          <label>가짜 이전 메모 제목
+            <input name="decoyTitle" value="${escapeAttr(s.decoyTitle)}" />
+          </label>
+          <label>가짜 이전 메모 미리보기
+            <input name="decoyPreview" value="${escapeAttr(s.decoyPreview)}" />
+          </label>
+        </div>
+
+        <label>메모 날짜
+          <select name="dateMode">
+            ${option("today", "오늘", s.dateMode)}
+            ${option("yesterday", "어제", s.dateMode)}
+            ${option("custom", "직접 지정", s.dateMode)}
+          </select>
+        </label>
+        <label class="inline-input">직접 지정 날짜
+          <input name="customDate" type="date" value="${escapeAttr(s.customDate)}" />
+        </label>
+
+        <label>배경화면 이미지
+          <input name="wallpaperFile" type="file" accept="image/*" />
+        </label>
+        <div class="range-grid">
+          <label>배경 어둡게 <output>${s.wallpaperDim}%</output>
+            <input name="wallpaperDim" type="range" min="0" max="70" value="${escapeAttr(s.wallpaperDim)}" />
+          </label>
+          <label>배경 흐림 <output>${s.wallpaperBlur}px</output>
+            <input name="wallpaperBlur" type="range" min="0" max="18" value="${escapeAttr(s.wallpaperBlur)}" />
+          </label>
+          <label>배경 확대 <output>${s.wallpaperZoom}%</output>
+            <input name="wallpaperZoom" type="range" min="100" max="135" value="${escapeAttr(s.wallpaperZoom)}" />
+          </label>
+        </div>
+        <button type="button" class="secondary-button" data-action="clearWallpaper">기본 배경으로</button>
+
+        <fieldset>
+          <legend>홈 화면 앱 이름</legend>
+          <div class="app-name-grid">
+            ${appNameInput("notes", s.appNames.notes)}
+            ${appNameInput("phone", s.appNames.phone)}
+            ${appNameInput("message", s.appNames.message)}
+            ${appNameInput("settings", s.appNames.settings)}
+            ${appNameInput("photos", s.appNames.photos)}
+            ${appNameInput("clock", s.appNames.clock)}
+            ${appNameInput("browser", s.appNames.browser)}
+            ${appNameInput("calendar", s.appNames.calendar)}
+          </div>
+        </fieldset>
+
+        <label>아이콘 모양
+          <select name="iconShape">
+            ${option("ios", "둥근 사각형", s.iconShape)}
+            ${option("android", "둥근 Material", s.iconShape)}
+            ${option("circle", "원형", s.iconShape)}
+          </select>
+        </label>
+
+        <label>해제 후 이동
+          <select name="afterUnlock">
+            ${option("home", "홈 화면으로 이동", s.afterUnlock)}
+            ${option("notes", "바로 메모장으로 이동", s.afterUnlock)}
+            ${option("homeThenNotes", "홈 화면 후 메모장 자동 열기", s.afterUnlock)}
+          </select>
+        </label>
+
+        <div class="switches">
+          ${switchControl("sound", "효과음", s.sound)}
+          ${switchControl("vibration", "진동", s.vibration)}
+          ${switchControl("formatHyphen", "하이픈 포맷", s.formatHyphen)}
+          ${switchControl("shakeOnDelete", "초과 입력 흔들림", s.shakeOnDelete)}
+        </div>
+
+        <button type="button" class="danger-button" data-action="resetInput">입력값 초기화</button>
+      </form>
+    </aside>
+  `;
+}
+
+function renderStatusBar(dark = false) {
+  return `
+    <div class="status-bar ${dark ? "dark" : ""}">
+      <span>${formatTime(state.now)}</span>
+      <span class="status-cutout"></span>
+      <span class="status-icons"><span></span><span></span><span></span></span>
+    </div>
+  `;
+}
+
+function renderKey(n) {
+  const letters = { 2: "ABC", 3: "DEF", 4: "GHI", 5: "JKL", 6: "MNO", 7: "PQRS", 8: "TUV", 9: "WXYZ" }[n] || "";
+  return `<button class="number-key" data-digit="${n}" aria-label="${n}"><strong>${n}</strong><small>${letters}</small></button>`;
+}
+
+function renderDots(count) {
+  const visible = Math.max(4, Math.min(12, allowedLengths()[0] || 8));
+  return Array.from({ length: visible }, (_, index) => `<span class="${index < count ? "filled" : ""}"></span>`).join("");
+}
+
+function allowedLengths() {
+  const custom = Number(onlyDigits(state.settings.customLength));
+  const values = [...state.settings.lengths];
+  if (custom > 0) values.push(custom);
+  return [...new Set(values)].sort((a, b) => a - b);
+}
+
+function onlyDigits(value) {
+  return String(value).replace(/\D/g, "");
+}
+
+function displayNumber() {
+  const value = state.lastNumber || state.input;
+  return state.settings.formatHyphen ? formatPhoneish(value) : value;
+}
+
+function formatPhoneish(value) {
+  const digits = onlyDigits(value);
+  if (digits.length === 11) return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+  if (digits.length === 10) return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+  if (digits.length === 8) return `${digits.slice(0, 4)}-${digits.slice(4)}`;
+  return digits;
+}
+
+function noteDate() {
+  if (state.settings.dateMode === "custom" && state.settings.customDate) {
+    return formatShortDate(new Date(`${state.settings.customDate}T12:00:00`));
+  }
+  return formatShortDate(addDays(new Date(), state.settings.dateMode === "today" ? 0 : -1));
+}
+
+function wallpaperStyle() {
+  const image = state.settings.wallpaper ? `url("${state.settings.wallpaper}")` : "";
+  const parts = [
+    image ? `--wallpaper-image: ${image}` : "",
+    `--wallpaper-blur: ${Number(state.settings.wallpaperBlur) || 0}px`,
+    `--wallpaper-dim: ${(Number(state.settings.wallpaperDim) || 0) / 100}`,
+    `--wallpaper-zoom: ${(Number(state.settings.wallpaperZoom) || 100) / 100}`
+  ];
+  return parts.filter(Boolean).join("; ");
+}
+
+function addDays(date, days) {
+  const copy = new Date(date);
+  copy.setDate(copy.getDate() + days);
+  return copy;
+}
+
+function formatTime(date) {
+  return new Intl.DateTimeFormat("ko-KR", { hour: "numeric", minute: "2-digit", hour12: false }).format(date);
+}
+
+function formatFullDate(date) {
+  return new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", weekday: "long" }).format(date);
+}
+
+function formatShortDate(date) {
+  return new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }).format(date);
+}
+
+function playUnlockSound() {
+  if (!state.settings.sound) return;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  const ctx = new AudioContext();
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+  gain.connect(ctx.destination);
+
+  [620, 930].forEach((freq, index) => {
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.045);
+    osc.connect(gain);
+    osc.start(ctx.currentTime + index * 0.045);
+    osc.stop(ctx.currentTime + 0.18);
+  });
+}
+
+function pulse(selector) {
+  const node = document.querySelector(selector);
+  if (!node) return;
+  node.classList.remove("shake");
+  void node.offsetWidth;
+  node.classList.add("shake");
+}
+
+function option(value, label, selected) {
+  return `<option value="${value}" ${selected === value ? "selected" : ""}>${label}</option>`;
+}
+
+function switchControl(name, label, checked) {
+  return `<label class="switch">${label}<input type="checkbox" name="${name}" ${checked ? "checked" : ""}><span></span></label>`;
+}
+
+function appNameInput(name, value) {
+  return `<label>${escapeHtml(DEFAULT_SETTINGS.appNames[name])}<input name="appNames.${name}" maxlength="8" value="${escapeAttr(value)}" /></label>`;
+}
+
+function iconGlyph(icon) {
+  const glyphs = {
+    note: "N",
+    phone: "☎",
+    message: "✉",
+    gear: "⚙",
+    photo: "▧",
+    clock: "◷",
+    browser: "◎",
+    calendar: "31"
+  };
+  return glyphs[icon] || "";
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value).replaceAll("\n", " ");
+}
+
+    </script>
+  </body>
+</html>
